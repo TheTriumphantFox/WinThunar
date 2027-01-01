@@ -75,47 +75,18 @@ scoop bucket add winthunar https://github.com/TheTriumphantFox/WinThunar
 scoop install winthunar
 ```
 
-WinThunar can be removed from Settings > Apps > Installed apps. For a scripted install, pass
-`DESKTOPSHORTCUT=""` or `STARTMENUSHORTCUT=""` to `msiexec` to skip a shortcut. Uninstalling
-removes the program and any Explorer registration it made. Your settings, bookmarks, session
-and personal plugins in `%LOCALAPPDATA%\WinThunar` are kept.
+WinThunar can be removed from Settings > Apps > Installed apps. Uninstalling removes the program
+and any Explorer registration it made. Your settings, bookmarks, session and personal plugins in `%LOCALAPPDATA%\WinThunar` are kept.
 
-## Updating
+## Updates and Windows integration
 
-The installed WinThunar checks GitHub Releases for a new version once a day. A new version
-downloads in the background, usually as a small delta, and installs after you close the last
-WinThunar window. An "Update ready" bar offers **Restart Now** to install it straight away, after
-running transfers finish. When WinThunar is installed for everyone, installing an update needs
-administrator permission, so the bar offers **Install Now** instead of installing on close.
-Use `Help > Check for Updates...` to check on demand and `Edit > Preferences > Updates` to turn
-automatic checks off. Portable copies do not update themselves.
+Installed copies check GitHub Releases once a day and install a new version after you close the last
+window; `Edit > Preferences > Updates` turns that off. `Edit > Preferences > Windows Integration` can
+make WinThunar open your folders and drives, and restores the old settings when turned off. Turn it
+off before moving or deleting a portable folder.
 
-## Using WinThunar as the default file manager
-
-`Edit > Preferences > Windows Integration` can add "Open in WinThunar" to Explorer's folder menu
-and make WinThunar open folders and drives. Both settings write only to your own account's
-registry (`HKCU\Software\Classes`), record any value they replace, and restore it when turned
-off. Windows still opens Explorer for Win+E and for apps that call `SHOpenFolderAndSelectItems`
-directly.
-
-The same changes can be scripted, and `--unregister-shell` is the recovery path if WinThunar
-cannot start:
-
-```powershell
-.\WinThunar.exe --register-shell      # "Open in WinThunar" only
-.\WinThunar.exe --register-default    # also open folders and drives in WinThunar
-.\WinThunar.exe --unregister-shell    # undo both
-```
-
-Turn the setting off before moving or deleting a portable folder; the installed copy does this
-when it is uninstalled. WinThunar accepts a folder or file path, `file:` URIs, and Explorer-style
-`/select,<path>`, `/root,<path>`, `/n` and `/e` switches. A second launch opens a new window in
-the running process.
-
-When WinThunar is denied access, for example in `Program Files`, it offers to let Windows finish
-the operation, which asks for administrator permission itself. Operations finished by Windows
-are outside WinThunar's Undo history. See [file-operation behavior](docs/FILE-OPERATIONS.md)
-for links, junctions, recovery and the other details.
+[Installing, updating and Windows integration](docs/INSTALLING.md) has the details, the command-line
+switches and the recovery command.
 
 ## Known issues
 
@@ -144,6 +115,7 @@ To build from source or contribute code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [What's new](docs/WHATS-NEW.md) and the [latest release notes](docs/RELEASE-0.6.2.md)
 - [Full feature list](docs/FEATURES.md)
+- [Installing, updating and Windows integration](docs/INSTALLING.md)
 - [Browser views, tabs, split panes, and preferences](docs/BROWSER-WORKSPACE.md)
 - [Search behavior and limits](docs/SEARCH.md)
 - [File operations, Undo, and recovery](docs/FILE-OPERATIONS.md)
